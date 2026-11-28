@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { track } from '../lib/analytics'
 import { blogPostPath } from '../lib/paths'
 import type { PostLocale } from '../lib/blog-types'
 
@@ -39,7 +38,6 @@ export default function LanguageToggle({
             href={blogPostPath(slug, l)}
             onClick={() => {
               persist(l)
-              if (l !== currentLocale) track('language-toggle', { to: l })
             }}
             aria-current={currentLocale === l ? 'page' : undefined}
             className={`transition-colors ${

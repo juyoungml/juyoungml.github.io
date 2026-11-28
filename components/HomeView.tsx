@@ -11,7 +11,6 @@ import {
   type SiteLocale,
 } from '../lib/site'
 import { STRINGS } from '../lib/i18n'
-import { track } from '../lib/analytics'
 
 const selectedWork = [
   {
@@ -110,51 +109,27 @@ export default function HomeView({ locale, posts, papers }: HomeViewProps) {
                 {s.bioP3}
               </p>
               <p className="text-sm text-muted-foreground">
-                <a
-                  className="quiet-link"
-                  href={emailHref}
-                  onClick={() => track('click-email')}
-                >
+                <a className="quiet-link" href={emailHref}>
                   {s.linkEmail}
                 </a>
                 {' / '}
-                <a
-                  className="quiet-link"
-                  href={personal.github}
-                  onClick={() => track('click-github')}
-                >
+                <a className="quiet-link" href={personal.github}>
                   {s.linkGithub}
                 </a>
                 {' / '}
-                <a
-                  className="quiet-link"
-                  href={personal.googleScholar}
-                  onClick={() => track('click-scholar')}
-                >
+                <a className="quiet-link" href={personal.googleScholar}>
                   {s.linkScholar}
                 </a>
                 {' / '}
-                <a
-                  className="quiet-link"
-                  href={SITE_AUTHOR.semanticScholar}
-                  onClick={() => track('click-semantic-scholar')}
-                >
+                <a className="quiet-link" href={SITE_AUTHOR.semanticScholar}>
                   {s.linkSemanticScholar}
                 </a>
                 {' / '}
-                <a
-                  className="quiet-link"
-                  href={personal.linkedin}
-                  onClick={() => track('click-linkedin')}
-                >
+                <a className="quiet-link" href={personal.linkedin}>
                   {s.linkLinkedin}
                 </a>
                 {' / '}
-                <a
-                  className="quiet-link"
-                  href="/juyoung-cv.pdf"
-                  onClick={() => track('download-cv')}
-                >
+                <a className="quiet-link" href="/juyoung-cv.pdf">
                   cv
                 </a>
               </p>
