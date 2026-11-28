@@ -46,14 +46,14 @@ CI runs all four on every push and PR. Don't skip any.
 ## Static-export gotchas
 
 - `process.env.NEXT_PUBLIC_*` is read at build time and baked into the bundle. Required env vars must be set in the GitHub Actions build step.
-- Optional features (Buttondown newsletter, search-console meta, view counts) degrade silently when their env vars are unset — same pattern; follow it for new optional integrations.
+- Optional features (Buttondown newsletter, search-console meta, Cloudflare Web Analytics) degrade silently when their env vars are unset — same pattern; follow it for new optional integrations.
 - Client-side code can't import server-only modules (`fs`, `path`). If logic needs both, split into a build-time script under `scripts/` writing a JSON file the client fetches.
 
 ## Analytics, comments, newsletter (third-party services)
 
-- Umami (self-hosted) — script and website ID are public, hardcoded in `pages/_document.tsx`. Gated to `NODE_ENV === 'production'`. Custom events via `lib/analytics.ts::track()`.
+- Cloudflare Web Analytics — beacon in `pages/_document.tsx`, gated on `NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN` and `NODE_ENV === 'production'`. Pageviews only; no custom events.
 - Giscus — hardcoded repo / category in `components/blog/Comments.tsx`. Discussions must be enabled on the repo; Giscus GitHub App must be installed.
-- Buttondown, search consoles, view counts — env-driven; see `README.md` for the exact secret names.
+- Buttondown, search consoles, analytics — env-driven; see `README.md` for the exact secret names.
 
 ## Deployment
 

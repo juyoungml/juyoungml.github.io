@@ -17,9 +17,9 @@ interface MyDocumentProps extends DocumentInitialProps {
 const PRETENDARD_HREF =
   'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css'
 
-const UMAMI_SRC = 'https://umami-production-c1c9.up.railway.app/script.js'
-const UMAMI_WEBSITE_ID = 'a2b1edb1-1f23-404a-b65a-a0253f85ca02'
-const ENABLE_ANALYTICS = process.env.NODE_ENV === 'production'
+const CF_BEACON_TOKEN = process.env.NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN
+const ENABLE_ANALYTICS =
+  process.env.NODE_ENV === 'production' && Boolean(CF_BEACON_TOKEN)
 
 class MyDocument extends Document<MyDocumentProps> {
   static async getInitialProps(ctx: DocumentContext): Promise<MyDocumentProps> {
@@ -79,7 +79,11 @@ location.replace('/blog/ko/'+slug+'/');
             content="#17120b"
           />
           {ENABLE_ANALYTICS && (
-            <script defer src={UMAMI_SRC} data-website-id={UMAMI_WEBSITE_ID} />
+            <script
+              defer
+              src="https://static.cloudflareinsights.com/beacon.min.js"
+              data-cf-beacon={JSON.stringify({ token: CF_BEACON_TOKEN })}
+            />
           )}
           {needsPretendard && (
             <>

@@ -30,7 +30,6 @@ CI runs lint, typecheck, build on every push and PR. Deploy runs the same plus p
   - `SEO.tsx`: title, OG, Twitter card, canonical, hreflang, search-console verification meta (env-driven), JSON-LD graph (Person + BlogPosting).
   - `blog/BlogPostView.tsx`: the post template. Reading progress + sticky TOC + post body + Citation + NewsletterSignup + Comments.
   - `blog/Comments.tsx`: Giscus iframe; script injected client-side.
-  - `blog/ViewCount.tsx`: reads `/views.json`; renders nothing if a slug isn't in the map.
   - `blog/ShareButtons.tsx`, `blog/TableOfContents.tsx`, `blog/ReadingProgress.tsx`, `blog/Citation.tsx`, `blog/Callout.tsx`, `blog/Figure.tsx`, `blog/Video.tsx`.
   - `blog/BlogTagListView.tsx`: shared by `/blog/tag/[tag]` and `/blog/ko/tag/[tag]`.
   - `ContentPageView.tsx`: shared by `/now`, `/reading`, `/talks`.
@@ -45,7 +44,6 @@ CI runs lint, typecheck, build on every push and PR. Deploy runs the same plus p
   - `papers.ts`: same pattern for `content/papers/`.
   - `content.ts`: helper for the three one-off pages.
   - `tags.ts`: `tagSlug()` slug helper.
-  - `analytics.ts`: `track()` wrapper around `window.umami?.track()` — safe no-op when umami isn't loaded.
 - `scripts/` — postbuild generators (all `.mjs`, no transpiler).
   - `build-sitemap.mjs`, `build-feeds.mjs`, `build-llms.mjs`, `build-og-images.mjs`, `build-views.mjs`.
 - `data/portfolio.ts` — name, contacts, profile image, social URLs.
@@ -65,10 +63,9 @@ CI runs lint, typecheck, build on every push and PR. Deploy runs the same plus p
 
 ## Analytics, comments, newsletter
 
-- **Umami** (self-hosted on Railway). Script URL and website ID are hardcoded public constants in `pages/_document.tsx`. The snippet is gated to `NODE_ENV === 'production'` so dev sessions don't pollute stats. Custom events: see callers of `track()` in `lib/analytics.ts`.
+- **Cloudflare Web Analytics**. Beacon in `pages/_document.tsx`, rendered only when `NODE_ENV === 'production'` and `NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN` is set. Pageviews only — no custom events or view counts.
 - **Giscus**. Hardcoded repo, repo ID, and category ("General") in `components/blog/Comments.tsx`. Discussions must stay enabled on the repo and the Giscus GitHub App must remain installed.
 - **Buttondown**. Off until `NEXT_PUBLIC_BUTTONDOWN_USERNAME` is set on the build env.
-- **View counts**. Build-time fetch via `scripts/build-views.mjs` against Umami's `/api/websites/<id>/metrics`. Needs `UMAMI_USERNAME` and `UMAMI_PASSWORD` envs. Writes `out/views.json` (`{}` if unset or fetch fails). `<ViewCount>` reads that JSON.
 - **Search consoles**. `<SEO>` emits `google/bing/naver` verification meta when their `NEXT_PUBLIC_*_SITE_VERIFICATION` envs are set.
 
 All four degrade gracefully — if the env is missing, the feature is invisible, build still passes.
@@ -85,7 +82,7 @@ All four degrade gracefully — if the env is missing, the feature is invisible,
 
 - Push to `main` → `.github/workflows/deploy.yml` builds, lints, typechecks, and pushes `out/` to `gh-pages`. JamesIves' action handles the publish.
 - GitHub Pages serves from **`gh-pages` branch root** with `juyoung.site` as the custom domain. CNAME lives at `public/CNAME` and is copied into the build. `juyoungml.github.io` 301s to `juyoung.site`.
-- Deploy secrets (all optional): `UMAMI_USERNAME`, `UMAMI_PASSWORD`, `NEXT_PUBLIC_BUTTONDOWN_USERNAME`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION`, `NEXT_PUBLIC_NAVER_SITE_VERIFICATION`.
+- Deploy secrets (all optional): `NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN`, `NEXT_PUBLIC_BUTTONDOWN_USERNAME`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION`, `NEXT_PUBLIC_NAVER_SITE_VERIFICATION`.
 
 ## CV pipeline
 

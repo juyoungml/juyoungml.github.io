@@ -1,5 +1,4 @@
 import { useId } from 'react'
-import { track } from '../lib/analytics'
 import type { SiteLocale } from '../lib/site'
 
 const BUTTONDOWN_USERNAME = process.env.NEXT_PUBLIC_BUTTONDOWN_USERNAME
@@ -46,7 +45,6 @@ export default function NewsletterSignup({
         target="popupwindow"
         onSubmit={() => {
           window.open(popup, 'popupwindow')
-          track('newsletter-submit', { locale })
         }}
         className="flex flex-wrap gap-2"
       >

@@ -3,7 +3,6 @@ import { useRouter } from 'next/router'
 import { useState } from 'react'
 import ThemeToggle from './ThemeToggle'
 import { STRINGS } from '../lib/i18n'
-import { track } from '../lib/analytics'
 import { SUPPORT_KO_CHROME, type SiteLocale } from '../lib/site'
 
 interface NavigationProps {
@@ -35,7 +34,6 @@ export default function Navigation({ name, locale = 'en' }: NavigationProps) {
 
   const handleLocaleToggle = () => {
     persistSiteLocale(otherLocale)
-    track('site-locale-toggle', { to: otherLocale })
   }
   const navItems = [
     { href: homeHref, label: s.navHome, exact: true },
